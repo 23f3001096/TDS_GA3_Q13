@@ -1,0 +1,24 @@
+name: Playwright Scraper - 23f3001096
+
+on:
+  workflow_dispatch:
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout - 23f3001096@ds.study.iitm.ac.in
+        uses: actions/checkout@v3
+      
+      - name: Setup Python - 23f3001096@ds.study.iitm.ac.in
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      
+      - name: Install - 23f3001096@ds.study.iitm.ac.in
+        run: |
+          pip install playwright
+          playwright install chromium
+      
+      - name: Run - 23f3001096@ds.study.iitm.ac.in
+        run: python scrape.py
